@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conheça a História - Página 2</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="top-bar">
+            <div class="dots">
+                <a href="index.html" title="Voltar para a página inicial" class="back-link">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </a>
+            </div>
+            <h1 class="main-title">Conheça<br><span>história</span></h1>
+            <div class="profile-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+        </header>
+
+        <!-- Conteúdo Principal (Duas Colunas) -->
+        <main class="grid-layout">
+            <!-- Coluna 1 -->
+            <section class="card">
+                <h2>Vítimas e funcionamento</h2>
+                <ul>
+                    <li><strong>Mortes:</strong> Cerca de 1,3 milhão de pessoas foram deportadas para o local e aproximadamente 1,1 milhão foram assassinadas.</li>
+                    <li><strong>Grupos perseguidos:</strong> A grande maioria das vítimas (cerca de 1 milhão) era de judeus, mas também incluía poloneses, ciganos, prisioneiros de guerra soviéticos, presos políticos e testemunhas de Jeová.</li>
+                    <li><strong>Rotina:</strong> Ao chegarem, os prisioneiros passavam por seleção; os considerados inaptos ao trabalho — como crianças, idosos e mulheres — eram enviados diretamente para as câmaras de gás, enquanto os demais enfrentavam fome, doenças e trabalho exaustivo.</li>
+                </ul>
+            </section>
+
+            <!-- Coluna 2 -->
+            <section class="card">
+                <h2>Experimentos médicos</h2>
+                <p>Médicos da SS, com destaque para Josef Mengele, realizavam experimentos cruéis e sem anestesia em prisioneiros — especialmente em crianças, gêmeos e pessoas com condições genéticas — causando mortes e sequelas permanentes.</p>
+                <p>O campo foi libertado pelas tropas soviéticas do Exército Vermelho em 27 de janeiro de 1945, data que hoje marca o Dia Internacional em Memória das Vítimas do Holocausto.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Botão Fixo de Acessibilidade -->
+    <button id="btn-acessibilidade" class="btn-acessibilidade">Acessibilidade</button>
+
+    <script>
+        const btnAcessibilidade = document.getElementById('btn-acessibilidade');
+        
+        if (localStorage.getItem('temaAzul') === 'ativo') {
+            document.body.classList.add('tema-azul');
+        }
+
+        btnAcessibilidade.addEventListener('click', () => {
+            document.body.classList.toggle('tema-azul');
+            
+            if (document.body.classList.contains('tema-azul')) {
+                localStorage.setItem('temaAzul', 'ativo');
+            } else {
+                localStorage.removeItem('temaAzul');
+            }
+        });
+    </script>
+</body>
+</html>

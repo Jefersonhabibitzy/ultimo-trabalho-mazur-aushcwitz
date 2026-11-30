@@ -1,0 +1,177 @@
+/* Variáveis de Cores - Tema Preto (Padrão) */
+:root {
+    --bg-externo: #121212;
+    --bg-container: #1f2424;
+    --bg-header: #161a1a;
+    --bg-card: #282e2e;
+    --borda-cor: #455252;
+    --texto-principal: #e0e6e6;
+    --texto-titulo: #8ab4b4;
+    --destaque-icone: #8ab4b4;
+}
+
+/* Variáveis de Cores - Tema Azul (Acessibilidade) */
+body.tema-azul {
+    --bg-externo: #5c9ead;
+    --bg-container: #88c0cc;
+    --bg-header: #72aebc;
+    --bg-card: #9ad0dc;
+    --borda-cor: #4b8694;
+    --texto-principal: #13292e;
+    --texto-titulo: #1b434d;
+    --destaque-icone: #2c6573;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-externo);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Moldura principal da Página 2 */
+.container {
+    width: 100%;
+    max-width: 960px;
+    background-color: var(--bg-container);
+    border: 3px solid var(--borda-cor);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Cabeçalho superior */
+.top-bar {
+    background-color: var(--bg-header);
+    border-bottom: 2px solid var(--borda-cor);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    display: flex;
+    gap: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.back-link:hover span {
+    background-color: var(--destaque-icone);
+}
+
+.dots span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--destaque-icone);
+    display: inline-block;
+    transition: background-color 0.2s ease;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--texto-titulo);
+    font-weight: 400;
+}
+
+.main-title span {
+    font-style: italic;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+}
+
+.profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--destaque-icone);
+    color: var(--bg-header);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+}
+
+/* Grade de duas colunas iguais para os textos da Página 2 */
+.grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 25px;
+}
+
+/* Cartões de texto */
+.card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--borda-cor);
+    border-radius: 16px;
+    padding: 24px;
+    line-height: 1.55;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+    color: var(--texto-titulo);
+    text-align: center;
+}
+
+.card p {
+    margin-bottom: 14px;
+}
+
+.card ul {
+    padding-left: 18px;
+}
+
+.card li {
+    margin-bottom: 12px;
+}
+
+/* Botão Fixo de Acessibilidade no canto */
+.btn-acessibilidade {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1b434d;
+    color: #ffffff;
+    border: 2px solid #8ab4b4;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.btn-acessibilidade:hover {
+    background-color: #2c6573;
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
